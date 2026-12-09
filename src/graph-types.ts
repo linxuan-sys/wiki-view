@@ -1,6 +1,13 @@
 /**
  * The known-typed subset of frontmatter OpenWiki writes at the top of each page.
  */
+/**
+ * Obsidian-style wikilink (`[[page]]`, `[[page#anchor]]`, `[[page|alias]]`).
+ * Embeds (`![[...]]`) are not page references and are skipped. Shared by the
+ * graph edge extractor and the reader's link translation.
+ */
+export const WIKILINK = /(?<!!)\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g;
+
 export interface WikiMeta {
   /**
    * The page's declared kind, e.g. "Reference" or "Section".

@@ -176,6 +176,11 @@ export function stripFrontmatter(body: string): string {
  * normalized wiki path, collapsing `.` and `..` segments. Used to turn in-page
  * markdown links into node ids for in-app navigation.
  */
+/** Directory part of a page id ("" at the vault root). */
+export function pageDir(id: string): string {
+  return id.includes("/") ? id.slice(0, id.lastIndexOf("/")) : "";
+}
+
 export function normalize(baseDir: string, rel: string): string {
   const parts = (baseDir ? baseDir.split("/") : []).concat(rel.split("/"));
   const out: string[] = [];

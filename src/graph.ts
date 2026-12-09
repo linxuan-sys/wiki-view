@@ -2,6 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
 import type { WikiEdge, WikiGraph, WikiMeta, WikiNode } from "./graph-types.js";
+import { WIKILINK } from "./graph-types.js";
 
 export type { WikiGraph } from "./graph-types.js";
 
@@ -19,12 +20,6 @@ const EXCLUDED_FILES = new Set(["INSTRUCTIONS.md", "log.md"]);
  * Matches a relative markdown link target (`foo.md`, optionally with an `#anchor`).
  */
 const MARKDOWN_LINK = /\]\(([^)\s]+\.md)(?:#[^)]*)?\)/g;
-
-/**
- * Matches an Obsidian-style wikilink (`[[page]]`, `[[page#anchor]]`,
- * `[[page|alias]]`). Embeds (`![[...]]`) are not page references and are skipped.
- */
-const WIKILINK = /(?<!!)\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g;
 
 /**
  * Strip a single pair of surrounding single or double quotes.

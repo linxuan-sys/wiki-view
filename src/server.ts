@@ -164,8 +164,9 @@ interface RequestHandlerDeps {
 /**
  * Build the visualizer HTTP request handler. Routing is locked to a fixed set of
  * routes (`/`, `/index.html`, `/client.js`, `/client-lib.js`, `/styles.css`,
- * `/api/graph`, `/events`); no filesystem path is ever derived from `req.url`, and
- * `/` carries the strict Content-Security-Policy. Any other path is a 404.
+ * `/api/graph`, `/api/page`, `/vault/*`, `/events`); filesystem paths are derived
+ * only inside wikiRoot with traversal guards, and `/` carries the strict
+ * Content-Security-Policy. Any other path is a 404.
  */
 function createRequestHandler(
   deps: RequestHandlerDeps,

@@ -1,4 +1,5 @@
 import type { WikiGraph, WikiNode } from "./graph-types.js";
+import { WIKILINK } from "./graph-types.js";
 import {
   colorsForTypes,
   escapeHtml,
@@ -6,6 +7,7 @@ import {
   matchesFilter,
   nodeRadius,
   normalize,
+  pageDir,
   shouldShowNodeLabel,
   signature,
   stripFrontmatter,
@@ -742,12 +744,10 @@ function renderReader(id: string): void {
  * existing link rewriting makes them clickable. Dangling targets stay as text.
  */
 function wikilinksToMarkdown(node: WikiNode, body: string): string {
-  const dir = node.id.includes("/")
-    ? node.id.slice(0, node.id.lastIndexOf("/"))
-    : "";
+  const dir = pageDir(node.id);
   const up = dir ? dir.split("/").map(() => "..").join("/") + "/" : "";
   return body.replace(
-    /(?<!!)\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g,
+    WIKILINK,
     (_match, target: string, alias?: string) => {
       const name = target.trim().replace(/\.md$/i, "").toLowerCase();
       const hit = graph.nodes.find(
@@ -766,23 +766,19 @@ function wikilinksToMarkdown(node: WikiNode, body: string): string {
  * against the page's directory. Remote and data: sources are left untouched.
  */
 function rewriteImages(node: WikiNode): void {
-  const dir = node.id.includes("/")
-    ? node.id.slice(0, node.id.lastIndexOf("/"))
-    : "";
+  const dir = pageDir(node.id);
   $("#detail")
     .querySelectorAll<HTMLImageElement>(".md img")
     .forEach((img) => {
       const src = img.getAttribute("src") ?? "";
       if (!src || /^(https?:|data:|\/\/)/i.test(src)) return;
-      const base = src.startsWith("/") ? "http://v/" : `http://v/${dir}/`;
-      img.src = "/vault/" + new URL(src, base).pathname.slice(1);
+      const rel = normalize(dir, src.startsWith("/") ? src.slice(1) : src);
+      img.src = "/vault/" + rel.split("/").map(encodeURIComponent).join("/");
     });
 }
 
 function rewriteLinks(node: WikiNode): void {
-  const dir = node.id.includes("/")
-    ? node.id.slice(0, node.id.lastIndexOf("/"))
-    : "";
+  const dir = pageDir(node.id);
   $("#detail")
     .querySelectorAll<HTMLAnchorElement>(".md a")
     .forEach((a) => {
