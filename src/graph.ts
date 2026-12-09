@@ -241,7 +241,7 @@ export async function buildGraph(wikiRoot: string): Promise<WikiGraph> {
   );
   const edges = linkNodes(nodes, wikiRoot);
   return {
-    root: path.basename(wikiRoot),
+    root: wikiRoot,
     generatedAt: new Date().toISOString(),
     types: [...new Set(nodes.map((node) => node.type))].sort(),
     nodes,
