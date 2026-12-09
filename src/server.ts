@@ -6,6 +6,7 @@ import {
 } from "node:http";
 import { watch } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
 import { execFile } from "node:child_process";
 import { buildGraph, type WikiGraph } from "./graph.js";
 import { CSP, PAGE } from "./page.js";
@@ -99,6 +100,7 @@ export async function runVisualizeServer(
       // The graph is rebuilt (reassigned) on every file change, so read it live
       // per request rather than capturing a stale snapshot.
       getGraph: () => graph,
+      wikiRoot,
       clientJs,
       clientLibJs,
       stylesCss,
@@ -134,6 +136,9 @@ interface RequestHandlerDeps {
    */
   getGraph: () => WikiGraph;
 
+  /** Absolute vault root; the /vault/ asset route resolves inside it only. */
+  wikiRoot: string;
+
   /**
    * Compiled browser client module, served verbatim at `/client.js`.
    */
@@ -164,10 +169,10 @@ interface RequestHandlerDeps {
  */
 function createRequestHandler(
   deps: RequestHandlerDeps,
-): (req: IncomingMessage, res: ServerResponse) => void {
-  const { getGraph, clientJs, clientLibJs, stylesCss, sseClients } = deps;
+): (req: IncomingMessage, res: ServerResponse) => Promise<void> {
+  const { getGraph, wikiRoot, clientJs, clientLibJs, stylesCss, sseClients } = deps;
 
-  return (req: IncomingMessage, res: ServerResponse) => {
+  return async (req: IncomingMessage, res: ServerResponse) => {
     const url = req.url ?? "/";
     if (url === "/" || url === "/index.html") {
       res.writeHead(200, {
@@ -210,7 +215,36 @@ function createRequestHandler(
       req.on("close", () => sseClients.delete(res));
       return;
     }
-    // Only these fixed routes exist; no filesystem path is ever derived from req.url.
+    // Vault assets: images referenced by relative path from markdown pages.
+    // Only image extensions inside wikiRoot are servable; traversal is rejected.
+    if (url.startsWith("/vault/")) {
+      const rel = decodeURIComponent(url.slice("/vault".length));
+      const file = path.resolve(wikiRoot, `.${rel}`);
+      const ext = path.extname(file).toLowerCase();
+      const types: Record<string, string> = {
+        ".png": "image/png",
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".gif": "image/gif",
+        ".svg": "image/svg+xml",
+        ".webp": "image/webp",
+        ".avif": "image/avif",
+        ".ico": "image/x-icon",
+      };
+      if (
+        !file.startsWith(wikiRoot + path.sep) ||
+        !types[ext] ||
+        !(await stat(file).catch(() => null))?.isFile()
+      ) {
+        res.writeHead(404, { "content-type": "text/plain" });
+        res.end("Not found");
+        return;
+      }
+      res.writeHead(200, { "content-type": types[ext] });
+      res.end(await readFile(file));
+      return;
+    }
+    // Only these fixed routes exist; no other filesystem path is derived from req.url.
     res.writeHead(404, { "content-type": "text/plain" });
     res.end("Not found");
   };

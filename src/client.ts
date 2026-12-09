@@ -720,6 +720,7 @@ function renderReader(id: string): void {
     `<div class="md">${html}</div>` +
     back;
   rewriteLinks(n);
+  rewriteImages(n);
   renderMermaid();
   $("#detail").scrollTop = 0;
   $("#detail")
@@ -758,6 +759,24 @@ function wikilinksToMarkdown(node: WikiNode, body: string): string {
       return `[${alias ?? hit.title}](${up}${hit.id}.md)`;
     },
   );
+}
+
+/**
+ * Point relative image sources at the server's /vault/ asset route, resolved
+ * against the page's directory. Remote and data: sources are left untouched.
+ */
+function rewriteImages(node: WikiNode): void {
+  const dir = node.id.includes("/")
+    ? node.id.slice(0, node.id.lastIndexOf("/"))
+    : "";
+  $("#detail")
+    .querySelectorAll<HTMLImageElement>(".md img")
+    .forEach((img) => {
+      const src = img.getAttribute("src") ?? "";
+      if (!src || /^(https?:|data:|\/\/)/i.test(src)) return;
+      const base = src.startsWith("/") ? "http://v/" : `http://v/${dir}/`;
+      img.src = "/vault/" + new URL(src, base).pathname.slice(1);
+    });
 }
 
 function rewriteLinks(node: WikiNode): void {
