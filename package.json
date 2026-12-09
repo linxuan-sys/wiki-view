@@ -1,0 +1,37 @@
+{
+  "name": "wiki-view",
+  "version": "0.1.0",
+  "description": "Zero-dependency browser preview for markdown note vaults: force-directed graph, live reload, wikilinks and markdown links, mermaid, search and themes.",
+  "type": "module",
+  "bin": {
+    "wiki-view": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.client.json && node scripts/copy-visualize-assets.cjs",
+    "prepublishOnly": "pnpm run build"
+  },
+  "keywords": [
+    "markdown",
+    "wiki",
+    "graph",
+    "preview",
+    "obsidian",
+    "openwiki",
+    "force-graph",
+    "live-reload"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linxuan-sys/wiki-view.git"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,42 @@
+# wiki-view
+
+[English](#english) | [简体中文](#简体中文)
+
+## English
+
+A zero-runtime-dependency browser preview for any markdown note directory.
+Point it at a folder of `.md` files and get a force-directed knowledge graph
+with particle glow, live reload on file changes, a readable page pane, mermaid
+diagrams, search/type filtering and light/dark themes.
+
+```bash
+npm i -g wiki-view
+wiki-view                 # preview the current directory as a note vault
+wiki-view ~/brain         # preview any directory
+wiki-view ./openwiki      # an OpenWiki-generated wiki is just a directory
+wiki-view --port 4400 --no-open
+```
+
+Links become edges in two grammars: relative markdown links (`[x](foo.md)`)
+and Obsidian-style wikilinks (`[[page]]`, `[[page#anchor]]`, `[[page|alias]]`).
+YAML frontmatter (`title`, `type`, `tags`, `description`) feeds node metadata.
+The server is plain Node built-ins; the browser loads four pinned CDN libraries
+(force-graph, marked, dompurify, mermaid) with SRI hashes.
+
+## 简体中文
+
+零运行时依赖的 markdown 笔记目录浏览器预览。指向任意 `.md` 文件夹，得到
+力导向知识图谱（粒子光晕）、文件改动实时刷新、可读页面栏、mermaid 图、
+搜索/类型过滤、明暗主题。
+
+```bash
+npm i -g wiki-view
+wiki-view                 # 把当前目录当笔记仓库预览
+wiki-view ~/brain         # 预览任意目录
+wiki-view ./openwiki      # OpenWiki 产物也只是一个目录
+wiki-view --port 4400 --no-open
+```
+
+两种链接语法都成边：相对 md 链接与 Obsidian 式 `[[wikilink]]`（含锚点/别名）。
+YAML frontmatter 提供节点元数据。服务端纯 Node 内置模块；浏览器端四个锁版本
+CDN 库带 SRI 校验。
