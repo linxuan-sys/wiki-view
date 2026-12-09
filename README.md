@@ -2,6 +2,10 @@
 
 [English](#english) | [简体中文](#简体中文) | [详细使用说明](docs/README.md)
 
+![wiki view 全景：35 页知识库实时在线](docs/1.png)
+
+![小库与断线重连指示灯](docs/view.png)
+
 ## English
 
 A zero-runtime-dependency browser preview for any markdown note directory.
