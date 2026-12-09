@@ -9,7 +9,9 @@
 ## English
 
 A zero-runtime-dependency browser preview for any markdown note directory.
-Point it at a folder of `.md` files and get a force-directed knowledge graph
+**Two note formats are supported natively: Obsidian-style `[[wikilink]]` vaults
+AND OpenWiki-generated wikis (relative markdown links)** — both grammars become
+graph edges, and mixing them is fine. Point it at a folder of `.md` files and get a force-directed knowledge graph
 with particle glow, live reload on file changes, a readable page pane, mermaid
 diagrams, search/type filtering and light/dark themes.
 
@@ -29,7 +31,10 @@ The server is plain Node built-ins; the browser loads four pinned CDN libraries
 
 ## 简体中文
 
-零运行时依赖的 markdown 笔记目录浏览器预览。指向任意 `.md` 文件夹，得到
+零运行时依赖的 markdown 笔记目录浏览器预览。**原生支持两种笔记格式：Obsidian 式
+`[[wikilink]]` 库，以及 OpenWiki 生成的 wiki（相对 markdown 链接）**——两种链接
+语法都成边，混用互不干扰；OpenWiki 用户直接 `wiki-view ./openwiki`，无需转换。
+指向任意 `.md` 文件夹，得到
 力导向知识图谱（粒子光晕）、文件改动实时刷新、可读页面栏、mermaid 图、
 搜索/类型过滤、明暗主题。
 

@@ -2,6 +2,11 @@
 
 [返回项目主页](../README.md)
 
+> **重点：两种笔记格式都支持。** 不只是 Obsidian 的 `[[wikilink]]` _vault_，
+> **OpenWiki 生成的 wiki（相对 markdown 链接）同样原生支持**——两种链接语法
+> 都解析成图谱的边，混用也互不干扰。OpenWiki 用户直接 `wiki-view ./openwiki`
+> 即可，无需任何转换。
+
 wiki-view 是一个**零运行时依赖**的 markdown 笔记目录浏览器预览器：把任意一文件夹
 `.md` 变成力导向知识图谱 + 可读页面栏，文件改动实时重画。服务端只用 Node 内置模块，
 浏览器端四个锁版本 CDN 库（force-graph / marked / dompurify / mermaid，带 SRI 校验）。
