@@ -1,6 +1,6 @@
 {
   "name": "wiki-view",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-dependency browser preview for markdown note vaults: force-directed graph, live reload, wikilinks and markdown links, mermaid, search and themes.",
   "type": "module",
   "bin": {
