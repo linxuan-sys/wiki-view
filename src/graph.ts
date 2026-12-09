@@ -52,7 +52,24 @@ function splitFrontmatter(raw: string): { meta: RawMeta; body: string } {
   const body = newlineAfterClose === -1 ? "" : raw.slice(newlineAfterClose + 1);
   const meta: RawMeta = {};
   let pendingListKey: string | undefined;
+  let pendingBlock: { key: string; folded: boolean; lines: string[] } | undefined;
+  const flushBlock = (): void => {
+    if (!pendingBlock) return;
+    const { key, folded, lines } = pendingBlock;
+    while (lines.length && lines[lines.length - 1]!.trim() === "") lines.pop();
+    meta[key] = folded
+      ? lines.map((l) => l.trim()).join(" ").replace(/ \n /g, "\n")
+      : lines.map((l) => l.trim()).join("\n");
+    pendingBlock = undefined;
+  };
   for (const line of block.split(/\r?\n/)) {
+    if (pendingBlock) {
+      if (line.trim() === "" || /^\s/.test(line)) {
+        pendingBlock.lines.push(line);
+        continue;
+      }
+      flushBlock();
+    }
     const listItem = line.match(/^\s*-\s+(.*)$/);
     if (listItem && pendingListKey) {
       (meta[pendingListKey] as string[]).push(stripQuotes(listItem[1].trim()));
@@ -62,7 +79,12 @@ function splitFrontmatter(raw: string): { meta: RawMeta; body: string } {
     if (!kv) continue;
     const [, key, rawValue] = kv;
     const value = rawValue.trim();
-    if (value === "") {
+    const blockScalar = value.match(/^([>|])[+-]?$/);
+    if (blockScalar) {
+      pendingListKey = undefined;
+      pendingBlock = { key, folded: blockScalar[1] === ">", lines: [] };
+      meta[key] = "";
+    } else if (value === "") {
       pendingListKey = key;
       meta[key] = [];
     } else if (value.startsWith("[") && value.endsWith("]")) {
@@ -77,6 +99,7 @@ function splitFrontmatter(raw: string): { meta: RawMeta; body: string } {
       meta[key] = stripQuotes(value);
     }
   }
+  flushBlock();
   return { meta, body };
 }
 
