@@ -2,7 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
 import type { WikiEdge, WikiGraph, WikiMeta, WikiNode } from "./graph-types.js";
-import { WIKILINK } from "./graph-types.js";
+import { WIKILINK } from "./client-lib.js";
 
 export type { WikiGraph } from "./graph-types.js";
 

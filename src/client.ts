@@ -1,5 +1,4 @@
 import type { WikiGraph, WikiNode } from "./graph-types.js";
-import { WIKILINK } from "./graph-types.js";
 import {
   colorsForTypes,
   escapeHtml,
@@ -11,6 +10,7 @@ import {
   shouldShowNodeLabel,
   signature,
   stripFrontmatter,
+  WIKILINK,
 } from "./client-lib.js";
 
 // --- Render model -----------------------------------------------------------
