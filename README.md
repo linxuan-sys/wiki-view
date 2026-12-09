@@ -40,3 +40,13 @@ wiki-view --port 4400 --no-open
 两种链接语法都成边：相对 md 链接与 Obsidian 式 `[[wikilink]]`（含锚点/别名）。
 YAML frontmatter 提供节点元数据。服务端纯 Node 内置模块；浏览器端四个锁版本
 CDN 库带 SRI 校验。
+
+## 致谢 / Credits
+
+The graph and reader core descend from the OpenWiki authors' visualizer and the
+early community port; this project maintains, trims and extends it independently
+(wikilink grammar, cwd-default vault, branding and docs). Thanks to the original
+authors and community contributors for the foundation.
+
+预览器主体源自 OpenWiki 原作者的 visualizer 与早期社区 port；本项目独立维护、
+精简与扩展。感谢原作者与社区贡献者奠定的底子。
