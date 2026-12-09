@@ -1,6 +1,6 @@
 # wiki-view
 
-[English](#english) | [简体中文](#简体中文)
+[English](#english) | [简体中文](#简体中文) | [详细使用说明](docs/README.md)
 
 ## English
 
